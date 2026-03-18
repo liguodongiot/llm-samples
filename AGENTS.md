@@ -10,25 +10,30 @@ Guidelines for agentic coding agents operating in this repository.
 
 ```
 matmul_ops/
-├── src/matmul_ops/
+├── src/matmul_ops/           # Source code
 │   ├── ops/
-│   │   ├── base.py          # Abstract base class
-│   │   ├── matmul.py        # MatMul operator
-│   │   └── registry.py     # Operator registry
+│   │   ├── __init__.py      # Operator exports
+│   │   ├── base.py          # BaseOp abstract class
+│   │   ├── matmul.py        # MatMul operator implementation
+│   │   └── registry.py      # Operator registry
 │   ├── api/
-│   │   ├── main.py         # FastAPI application
-│   │   ├── routes.py       # API endpoints
-│   │   └── models.py       # Pydantic models
+│   │   ├── __init__.py
+│   │   ├── main.py          # FastAPI application
+│   │   ├── routes.py        # API routes
+│   │   └── models.py        # Pydantic models
 │   └── utils/
 │       └── validators.py    # Input validation
-├── tests/
+├── tests/                   # Unit tests
 │   ├── test_matmul_op.py
 │   ├── test_registry.py
 │   ├── test_validators.py
 │   ├── test_api_models.py
 │   └── test_api_routes.py
-└── examples/
-    └── basic_usage.py
+├── examples/
+│   └── basic_usage.py       # Usage examples
+└── docs/
+    ├── api.md               # API documentation
+    └── plans/               # Design documents
 ```
 
 ## Build, Test, and Lint Commands
@@ -163,9 +168,18 @@ class MatMul(Function):
 ### Registry Pattern
 
 ```python
+from matmul_ops import register_op, get_op, OperatorRegistry
+
+# Register an operator
 register_op("matmul", MatMul)
+
+# Get an operator from registry
 op = get_op("matmul")
 result = op.apply(A, B)
+
+# List all registered operators
+registry = OperatorRegistry()
+print(registry.list_operators())  # ['matmul']
 ```
 
 ### Testing Guidelines
@@ -189,7 +203,7 @@ class TestMatMul:
 Define `__all__` in each module:
 
 ```python
-__all__ = ["MatMul", "get_op", "validate_matrix_dimensions", "validate_tensor_type"]
+__all__ = ["BaseOp", "MatMul", "register_op", "get_op", "OperatorRegistry"]
 ```
 
 ## Key Dependencies
